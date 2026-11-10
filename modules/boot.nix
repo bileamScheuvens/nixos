@@ -26,7 +26,7 @@
     };
     services = {
       login.enableGnomeKeyring = true;
-      greetd.enableGnomeKeyring = true;
+      ly.enableGnomeKeyring = true;
 
       sddm = {
         u2fAuth = true;

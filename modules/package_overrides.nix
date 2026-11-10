@@ -7,11 +7,12 @@
       fastmail-desktop = final.callPackage ../packages/fastmail-desktop { };
       # vim-hypr-nav = final.callPackage ../packages/vim-hypr-nav { };
       waybar = prev.waybar.overrideAttrs (old: {
+        version = "0.16.0";
         src = pkgs.fetchFromGitHub {
           owner = "alexays";
           repo = "waybar";
-          rev = "c15ec02ede4343592a59eb5c2ff4443c9c045f7c";
-          hash = "sha256-mBDWjeeIuFfDZQuBxHu+EpbJ+GMbbSxpRz0WVM2N+ZI=";
+          rev = "ecbd887aa8ce9f88525805e1df4c062003e87f91";
+          hash = "sha256-SfJ9AGoOLJyyJWEQPBC4VkYXcMkbXiWBvS+Ac0xR518=";
         };
         nativeBuildInputs = old.nativeBuildInputs ++ [ prev.cmake ];
         buildInputs = old.buildInputs ++ [

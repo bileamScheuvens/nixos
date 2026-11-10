@@ -5,7 +5,7 @@
     enable = true;
     withUWSM = true;
   };
-  programs.waybar.enable = true;
+  programs.waybar.enable = false;
   environment.sessionVariables = {
     NIXOS_OZONE_WL = 1;
   };

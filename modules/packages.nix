@@ -126,7 +126,7 @@
     muffon
     pavucontrol
     python314Packages.pygments
-    termusic
+    # termusic
     v4l-utils
 
     # creative
@@ -145,7 +145,6 @@
     keyutils
     libu2f-host
     libu2f-server
-    tuigreet
   ];
 
   programs.steam.enable = true;

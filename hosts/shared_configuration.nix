@@ -120,9 +120,9 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # allow insecure electron
   nixpkgs.config.permittedInsecurePackages = [
     "NetworkManager-sstp-gnome-1.3.2"
+    "qutebrowser-3.7.0"
   ];
 
   # direnv for cached shells

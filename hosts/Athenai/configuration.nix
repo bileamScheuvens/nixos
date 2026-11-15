@@ -18,12 +18,10 @@
   ];
 
   # Cryptsetup
-  boot.initrd.systemd.enable = true;
   boot.initrd.luks = {
     devices = {
       root = {
         device = "/dev/disk/by-uuid/c82ab6ec-cc3d-46f1-ac62-3f4dba647079";
-        preLVM = true;
         keyFileTimeout = 5;
       };
     };

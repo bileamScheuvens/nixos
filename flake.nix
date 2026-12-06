@@ -48,7 +48,6 @@
           ./modules/bash.nix
           ./modules/battery.nix
           ./modules/boot.nix
-          # ./modules/hyprland.nix
           ./modules/mango.nix
           ./modules/package_overrides.nix
           ./modules/packages.nix
@@ -77,7 +76,6 @@
           ./modules/nvidia.nix
           ./modules/keyboard.nix
           ./modules/qutebrowser.nix
-          # ./modules/hyprland.nix
           ./modules/mango.nix
           ./modules/fonts.nix
           # ./modules/obs.nix

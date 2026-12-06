@@ -26,10 +26,6 @@
       };
     };
   };
-  powerManagement = {
-    enable = true;
-    cpuFreqGovernor = "conservative";
-  };
 
   environment.systemPackages = with pkgs; [
     ferium

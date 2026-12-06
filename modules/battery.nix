@@ -1,10 +1,6 @@
 { ... }:
 {
 
-  powerManagement = {
-    enable = true;
-    cpuFreqGovernor = "conservative";
-  };
   services.power-profiles-daemon.enable = false;
   services.tlp = {
     enable = true;

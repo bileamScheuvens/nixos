@@ -48,6 +48,9 @@
   environment.variables = {
     EDITOR = "nvim";
     SYSTEM_EDITOR = "nvim";
+  };
+
+  environment.sessionVariables = {
     VISUAL = "nvim";
     QT_QPA_PLATFORM = "wayland";
     QT_QPA_PLATFORMTHEME = "xdgdesktopportal";

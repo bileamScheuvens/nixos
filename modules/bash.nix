@@ -9,7 +9,8 @@
     eval "$(starship init bash)"
     eval "$(zoxide init bash)"
 
-    export PATH=~/scripts/:$PATH
+    export PATH=~/scripts:$PATH
+    export PATH=~/.julia/bin:$PATH
     export TYPST_FONT_PATHS=~/fonts/
     export TODO_DIR=~/todo/
     export TODO_FILE=~/todo/todo.txt
@@ -60,7 +61,7 @@
     bind '"\C-o": edit-and-execute-command'
   '';
 
-  environment.variables = {
+  environment.sessionVariables = {
     KITTY_SCROLLBACK_NVIM = "${pkgs.vimPlugins.kitty-scrollback-nvim}";
     KITTY_SCROLLBACK_VISUAL = "${pkgs.vimPlugins.kitty-scrollback-nvim}/scripts/edit_command_line.bash";
 

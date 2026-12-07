@@ -56,6 +56,14 @@
     # sane defaults
     lspconfig.enable = true;
 
+    # java stuff
+    spring-boot.enable = true;
+    dap.enable = true;
+    java = {
+      enable = true;
+      settings.jdk.auto_install = false;
+    };
+
     treesitter = {
       enable = true;
       highlight.disable = true;

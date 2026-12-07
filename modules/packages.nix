@@ -102,6 +102,7 @@
     stdenv.cc.cc.lib
     swig
     universal-ctags
+    uv
 
     # games
     crawl

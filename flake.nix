@@ -82,7 +82,7 @@
           ./modules/sops.nix
           ./modules/yazi.nix
           ./modules/wifi_relay.nix
-          ./modules/ollama.nix
+          # ./modules/ollama.nix
         ];
       };
     };

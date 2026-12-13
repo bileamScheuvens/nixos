@@ -15,8 +15,19 @@
   # set hostname
   networking.hostName = "Theseus"; # Define your hostname.
 
+  nix.settings = {
+    max-jobs = 2;
+    cores = 6;
+  };
+
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryMax = "24G";
+    MemorySwapMax = "4G";
+  };
+
   environment.systemPackages = with pkgs; [
     linuxKernel.packages.linux_xanmod_latest.framework-laptop-kmod
+    wakeonlan
   ];
 
 }

@@ -12,10 +12,13 @@
   ];
 
   # set hostname
-  networking.hostName = "Athenai"; # Define your hostname.
-  networking.firewall.allowedTCPPorts = [
-    25565
-  ];
+  networking = {
+    interfaces.enp4s0.wakeOnLan.enable = true;
+    hostName = "Athenai";
+    firewall.allowedTCPPorts = [
+      25565
+    ];
+  };
 
   # Cryptsetup
   boot.initrd.luks = {
@@ -25,6 +28,16 @@
         keyFileTimeout = 5;
       };
     };
+  };
+
+  nix.settings = {
+    max-jobs = 4;
+    cores = 6;
+  };
+
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryMax = "48G";
+    MemorySwapMax = "8G";
   };
 
   environment.systemPackages = with pkgs; [

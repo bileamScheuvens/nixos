@@ -150,7 +150,22 @@
     "cgroups"
   ];
 
-  nix.settings.use-cgroups = true;
+  # limit nix build resources (exact amounts are host specific)
+  nix = {
+    settings = {
+      use-cgroups = true;
+    };
+    daemonCPUSchedPolicy = "idle";
+    daemonIOSchedClass = "idle";
+  };
+
+  systemd.services.nix-daemon.serviceConfig.OOMPolicy = "continue";
+
+  # compress ram before using swap
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+  };
 
   # p2p sync
   services.syncthing = {

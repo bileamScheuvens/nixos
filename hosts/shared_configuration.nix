@@ -78,7 +78,12 @@
   };
 
   # zerotier
-  services.zerotierone.enable = true;
+  services.zerotierone = {
+    enable = true;
+    joinNetworks = [
+      "2873fd00f2e140a6"
+    ];
+  };
 
   # store optimization and garbage collection
   nix.optimise.automatic = true;

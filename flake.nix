@@ -83,6 +83,7 @@
           ./modules/yazi.nix
           ./modules/wifi_relay.nix
           # ./modules/ollama.nix
+          ./modules/moonshine.nix
         ];
       };
     };

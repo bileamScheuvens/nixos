@@ -12,7 +12,10 @@
   # systemd.user.services.waybar.wantedBy = [ "graphical-session.target" ];
   services.displayManager.ly = {
     enable = true;
-    settings.setup_cmd = "${pkgs.ly}/etc/setup.sh";
+    settings = {
+      setup_cmd = "${pkgs.ly}/etc/setup.sh";
+      animation = "colormix";
+    };
   };
   # services.greetd = {
   #   enable = true;

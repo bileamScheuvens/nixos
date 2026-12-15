@@ -8,14 +8,25 @@
   boot.loader.grub.enable = false;
   boot.loader.generic-extlinux-compatible.enable = true;
 
-  networking.hostName = "Varka";
-  networking.networkmanager.enable = false;
-  networking.wireless = {
+  networking={
+	hostName = "Varka";
+	networkmanager.enable = false;
+	wireless = {
+	  enable = true;
+	  secretsFile = config.sops.templates."wifi_env".path;
+	  networks."Blaues Haus" = {
+	    pskRaw = "ext:WIFI_PSK";
+	  };
+
+	  extraConfig="country=DE";
+	};
+  };
+
+  services.zerotierone = {
     enable = true;
-    secretsFile = config.sops.templates."wifi_env".path;
-    networks."ext:HOME_SSID" = {
-      pksRaw = "ext:WIFI_RELAY";
-    };
+    joinNetworks = [
+      "2873fd00f2e140a6"
+    ];
   };
 
   time.timeZone = "Europe/Berlin";
@@ -47,6 +58,9 @@
     wget
     git
     sops
+    wakeonlan
+    zoxide
+    direnv
   ];
 
   nix.settings.experimental-features = [

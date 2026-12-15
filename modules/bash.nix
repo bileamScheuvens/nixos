@@ -5,9 +5,9 @@
     source /etc/bashrc
   '';
   environment.interactiveShellInit = ''
-    eval "$(direnv hook bash)"
-    eval "$(starship init bash)"
-    eval "$(zoxide init bash)"
+    command -v direnv   >/dev/null && eval "$(direnv hook bash)"
+    command -v starship >/dev/null && eval "$(starship init bash)"
+    command -v zoxide   >/dev/null && eval "$(zoxide init bash)"
 
     export PATH=~/scripts:$PATH
     export PATH=~/.julia/bin:$PATH

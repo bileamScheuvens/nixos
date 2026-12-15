@@ -91,7 +91,9 @@
         specialArgs = { inherit inputs; };
         modules = [
           ./hosts/Varka/configuration.nix
-          ./bash.nix
+          ./modules/sops.nix
+          ./modules/yazi.nix
+          ./modules/bash.nix
         ];
 
       };

@@ -15,12 +15,14 @@ in
     defaultSopsFile = ../secrets/secrets.yaml;
     age.keyFile = keyfile;
     age.generateKey = true;
-    secrets.home_ssid = { };
+    secrets.wifi_psk = { };
     secrets.wifi_relay = { };
     secrets.syncthing_pw = { };
-    templates."wifi_env".content = ''
-      WIFI_SSID=${config.sops.placeholder.home_ssid}
-      WIFI_RELAY=${config.sops.placeholder.wifi_relay}
+    templates."wifi_env"={
+    content = ''
+      WIFI_PSK=${config.sops.placeholder.wifi_psk}
     '';
+    owner = "wpa_supplicant";
+    };
   };
 }

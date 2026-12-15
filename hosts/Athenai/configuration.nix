@@ -20,6 +20,29 @@
     ];
   };
 
+  users.users.remote = {
+    isNormalUser = true;
+    extraGroups = [
+    ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILgWlpSaJGH8BbCHObTIFNeRd0In8kWvy4l+u1TQyCt6 Theseus"
+    ];
+  };
+
+  services.openssh = {
+    enable = true;
+    ports = [ 44883 ];
+    openFirewall = true;
+    settings = {
+      PasswordAuthentication = false;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+      AllowUsers = [ "remote" ];
+      MaxAuthTries = 3;
+      PerSourcePenalties = "crash:3600s authfail:3600s max:86400s";
+    };
+  };
+
   # Cryptsetup
   boot.initrd.luks = {
     devices = {

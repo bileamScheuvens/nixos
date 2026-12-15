@@ -28,6 +28,7 @@
   environment.systemPackages = with pkgs; [
     linuxKernel.packages.linux_xanmod_latest.framework-laptop-kmod
     wakeonlan
+    moonlight-qt
   ];
 
 }

@@ -1,6 +1,5 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
@@ -8,18 +7,18 @@
   boot.loader.grub.enable = false;
   boot.loader.generic-extlinux-compatible.enable = true;
 
-  networking={
-	hostName = "Varka";
-	networkmanager.enable = false;
-	wireless = {
-	  enable = true;
-	  secretsFile = config.sops.templates."wifi_env".path;
-	  networks."Blaues Haus" = {
-	    pskRaw = "ext:WIFI_PSK";
-	  };
+  networking = {
+    hostName = "Varka";
+    networkmanager.enable = false;
+    wireless = {
+      enable = true;
+      secretsFile = config.sops.templates."wifi_env".path;
+      networks."Blaues Haus" = {
+        pskRaw = "ext:WIFI_PSK";
+      };
 
-	  extraConfig="country=DE";
-	};
+      extraConfig = "country=DE";
+    };
   };
 
   services.zerotierone = {
@@ -68,6 +67,11 @@
     "flakes"
     "cgroups"
   ];
+
+  environment.variables = {
+    EDITOR = "nvim";
+    SYSTEM_EDITOR = "nvim";
+  };
 
   system.stateVersion = "25.11"; # Did you read the comment?
 

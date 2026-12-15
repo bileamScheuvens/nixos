@@ -1,4 +1,3 @@
-# Moonshine game streaming, reachable over ZeroTier only.
 {
   config,
   lib,
@@ -9,27 +8,18 @@
 let
   user = "bileam"; # your existing login user
   moonshine_if = "moonshine_if"; # fixed name so the firewall can refer to it
+  networkId = "2873fd00f2e140a6"; # 16 hex digits from ZeroTier Central
   steam = lib.getExe config.programs.steam.package;
 in
 {
-  # nixpkgs.config.allowUnfreePredicate =
-  #   pkg:
-  #   builtins.elem (lib.getName pkg) [
-  #     "zerotierone"
-  #     "steam"
-  #     "steam-unwrapped"
-  #   ];
-  #
-  # ZeroTier reads "<network id>=<interface name>" from this file.
-  # systemd.tmpfiles.rules = [
-  #   "d /var/lib/zerotier-one 0700 root root -"
-  #   "L+ /var/lib/zerotier-one/devicemap - - - - ${pkgs.writeText "zt-devicemap" "${networkId}=${ztInterface}\n"}"
-  # ];
 
+  systemd.tmpfiles.rules = [
+    "L+ /var/lib/zerotier-one/devicemap - - - - ${pkgs.writeText "zt-devicemap" "${networkId}=${moonshine_if}\n"}"
+  ];
+  networking.firewall.interfaces.${moonshine_if}.allowedUDPPorts = [ 5353 ];
   services.moonshine = {
     enable = true;
     inherit user;
-    # Ports are opened on the ZeroTier interface and nowhere else.
     firewallInterfaces = [ moonshine_if ];
     extraPackages = [ config.programs.steam.package ];
     settings = {

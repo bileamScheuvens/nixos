@@ -81,10 +81,20 @@
           # ./modules/obs.nix
           ./modules/sops.nix
           ./modules/yazi.nix
-          ./modules/wifi_relay.nix
+          # ./modules/wifi_relay.nix
           # ./modules/ollama.nix
           ./modules/moonshine.nix
         ];
       };
+      nixosConfigurations.Varka = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/Varka/configuration.nix
+          ./bash.nix
+        ];
+
+      };
+
     };
 }

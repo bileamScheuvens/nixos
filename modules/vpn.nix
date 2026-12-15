@@ -1,5 +1,6 @@
 { pkgs, ... }:
 
+
 {
   networking.wireguard.interfaces = {
     wg0 = {

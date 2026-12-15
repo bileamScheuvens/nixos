@@ -40,7 +40,7 @@
     enable = true;
 
     radios.wlo1.networks.wlo1 = {
-      ssid = "Blaues Haus";
+      ssid = config.sops.secrets.home_ssid.path;
 
       authentication = {
         mode = "wpa2-sha256";

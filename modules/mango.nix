@@ -9,20 +9,34 @@
   };
   programs.mango.enable = true;
   programs.waybar.enable = true;
-  # systemd.user.services.waybar.wantedBy = [ "graphical-session.target" ];
   services.displayManager.ly = {
     enable = true;
     settings = {
       setup_cmd = "${pkgs.ly}/etc/setup.sh";
       animation = "colormix";
+      colormix_col1 = "0x0011111B";
+      colormix_col2 = "0x0011111B";
+      colormix_col3 = "0x00CBA6F7";
     };
   };
-  # services.greetd = {
-  #   enable = true;
-  #   settings.default_session = {
-  #     command = "${pkgs.tuigreet}/bin/tuigreet --cmd 'uwsm start -F -- /run/current-system/sw/bin/mango'";
-  #     user = "bileam";
-  #
-  #   };
-  # };
+
+  # console scheme mocha
+  console.colors = [
+    "1e1e2e"
+    "f38ba8"
+    "a6e3a1"
+    "f9e2af"
+    "89b4fa"
+    "f5c2e7"
+    "94e2d5"
+    "bac2de"
+    "585b70"
+    "f38ba8"
+    "a6e3a1"
+    "f9e2af"
+    "89b4fa"
+    "f5c2e7"
+    "94e2d5"
+    "a6adc8"
+  ];
 }

@@ -8,7 +8,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixvim = {
-      url = "path:nixvim-config";
+      url = "path:/etc/nixos/nixvim-config";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     doi2bib = {

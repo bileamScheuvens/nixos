@@ -1,6 +1,10 @@
 { ... }:
 
 {
+  config.clipboard = {
+    register = "unnamedplus";
+    providers.wl-copy.enable = true;
+  };
   config.opts = {
     # style
     number = true;
@@ -27,8 +31,6 @@
     inccommand = "split";
 
     # external footprint
-    clipboard.register = "unnamedplus";
-    clipboard.providers.wl-copy.enable = true;
     swapfile = false;
     undofile = true;
     undodir.__raw = "vim.fs.normalize('~/.vim/undodir')";

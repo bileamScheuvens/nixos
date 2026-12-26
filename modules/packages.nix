@@ -94,9 +94,8 @@
     gnumake
     julia-bin
     libgcc
-    libz
+    zlib
     nodejs
-    poetry
     pre-commit
     python3
     stdenv.cc.cc.lib

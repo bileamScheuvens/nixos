@@ -90,8 +90,5 @@
       ];
 
     };
-    plugins = {
-      restore = pkgs.yaziPlugins.restore;
-    };
   };
 }

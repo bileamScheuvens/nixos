@@ -22,7 +22,6 @@
     alias icat="kitten icat"
     alias vi="nvim"
 
-    alias pvi="poetry run nvim"
     alias brightness="ddcutil setvcp 10"
     alias marpwatch="marp --theme ~/themes/rosepine/css/rose-pine.css --html --watch"
     alias ..="cd .."
@@ -34,9 +33,6 @@
 
     alias direnv_init="echo 'use flake' >> .envrc && direnv allow"
 
-    function poetry-install-fix() {
-      poetry install --no-root && fix-python --venv $(poetry env info -p)
-    }
 
     function y() {
       local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"

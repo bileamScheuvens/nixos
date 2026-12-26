@@ -245,6 +245,8 @@
   };
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
+  # TODO remove when https://github.com/NixOS/nixpkgs/issues/607229 is in unstable
+  documentation.doc.enable = false;
 
   powerManagement = {
     enable = true;

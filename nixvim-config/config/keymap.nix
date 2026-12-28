@@ -5,12 +5,6 @@
   };
 
   keymaps = [
-    # open terminal
-    {
-      mode = "n";
-      key = "<leader>t";
-      action = "<cmd>term<CR>";
-    }
     # trigger formatting
     {
       mode = "n";
@@ -22,15 +16,6 @@
       mode = "n";
       key = "<Esc>";
       action = "<cmd>nohlsearch<CR>";
-    }
-    # exit terminal mode
-    {
-      mode = "t";
-      key = "<Esc><Esc>";
-      action = "<C-\\><C-n>";
-      options = {
-        nowait = true;
-      };
     }
     # make
     {

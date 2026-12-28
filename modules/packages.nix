@@ -39,7 +39,6 @@
     obsidian
     presenterm
     starship
-    # vim-hypr-nav
     tuxedo
     libnotify
 
